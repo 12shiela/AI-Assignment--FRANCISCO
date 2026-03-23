@@ -1,0 +1,24 @@
+import random
+
+cities = ["A", "B", "C", "D"]
+
+def fitness(route):
+    return random.randint(1, 100)  # simulated distance score
+
+population = [random.sample(cities, len(cities)) for _ in range(6)]
+
+for _ in range(20):
+    population.sort(key=fitness)
+
+    parent1 = population[0]
+    parent2 = population[1]
+
+    child = parent1[:2] + [c for c in parent2 if c not in parent1[:2]]
+
+    if random.random() < 0.3:
+        i, j = random.sample(range(len(child)), 2)
+        child[i], child[j] = child[j], child[i]
+
+    population[-1] = child
+
+print("Best route:", population[0])
