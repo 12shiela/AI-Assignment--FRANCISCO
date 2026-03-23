@@ -1,0 +1,21 @@
+import random
+
+def fitness(x):
+    return x**2
+
+population = [random.randint(-10, 10) for _ in range(10)]
+
+for generation in range(30):
+    population = sorted(population, key=fitness, reverse=True)
+
+    parent1, parent2 = population[0], population[1]
+    child = (parent1 + parent2) // 2
+
+    if random.random() < 0.2:  # mutation
+        child += random.randint(-2, 2)
+
+    population[-1] = child
+
+best = max(population, key=fitness)
+print("Best solution:", best)
+print("Fitness:", fitness(best))
